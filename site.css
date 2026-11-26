@@ -4,10 +4,12 @@
   --blue: #1169ac;
   --blue-dark: #0e578d;
   --cream: #ecede7;
+  --page: #f0f4f9;
   --ink: #1a1a1a;
-  --body: #3d3a34;
-  --muted: #6b675e;
-  --line: #dcd9cf;
+  --body: #22282f;
+  --muted: #5f6b78;
+  --line: #dde4ec;
+  --field-line: #d7dfe8;
 }
 
 html, body { overflow-x: hidden; }
@@ -19,9 +21,47 @@ input, select, textarea { min-width: 0; max-width: 100%; }
 img, iframe { max-width: 100%; }
 
 body {
-  background: var(--cream);
+  background: var(--page);
   color: var(--ink);
   font-family: "Roboto", Arial, Helvetica, sans-serif;
+}
+
+/* Reveal-up animation */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.site-logo {
+  animation: reveal-up 0.7s cubic-bezier(0.22, 0.7, 0.2, 1) both;
+}
+
+.site-nav {
+  animation: reveal-up 0.7s cubic-bezier(0.22, 0.7, 0.2, 1) 0.08s both;
+}
+
+.page-intro {
+  animation: reveal-up 0.8s cubic-bezier(0.22, 0.7, 0.2, 1) 0.18s both;
+}
+
+.form-card {
+  animation: reveal-up 0.8s cubic-bezier(0.22, 0.7, 0.2, 1) 0.3s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-logo,
+  .site-nav,
+  .hero h1,
+  .page-intro,
+  .form-card {
+    animation: none;
+  }
 }
 
 /* Header */
@@ -32,9 +72,9 @@ body {
 }
 
 .site-header-inner {
-  max-width: 1300px;
+  max-width: none;
   margin: 0 auto;
-  padding: 24px 40px;
+  padding: 22px 48px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -55,11 +95,11 @@ body {
 
 .site-nav > a,
 .nav-folder-title {
-  font-size: 13.5px;
+  font-size: 0.9rem;
   font-weight: 400;
   color: var(--ink);
   text-decoration: none;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
   cursor: pointer;
 }
 
@@ -124,18 +164,19 @@ body {
 
 .hero h1 {
   font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-  font-size: 54px;
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+  font-size: 4rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   color: #fff;
   margin: 0;
+  animation: reveal-up 0.9s cubic-bezier(0.22, 0.7, 0.2, 1) both;
 }
 
 /* Page */
 .site-main {
   flex: 1;
-  background: var(--cream);
+  background: var(--page);
   padding: 92px 24px 84px;
 }
 
@@ -161,16 +202,17 @@ body {
 
 .intro-strong {
   font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 1.22;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   color: var(--blue);
   margin: 0 0 22px;
 }
 
 .page-intro p:not(.intro-strong) {
-  font-size: 14.5px;
-  line-height: 1.8;
+  font-size: 1.1rem;
+  line-height: 1.75;
   color: var(--body);
   margin: 0 0 18px;
   max-width: 540px;
@@ -181,7 +223,7 @@ body {
 /* Form card */
 .form-card {
   background: #fff;
-  border: 1px solid #e3e0d7;
+  border: 1px solid #dfe6ee;
   border-radius: 10px;
   padding: 34px 30px;
   box-shadow: 0 14px 40px rgba(17, 105, 172, 0.08);
@@ -196,10 +238,29 @@ body {
 /* Wizard overrides (steps.css loads before this file) */
 .step-heading {
   font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: 1.7rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   color: var(--blue);
 }
 
-.step-sub { color: var(--muted); }
+.step-sub { color: var(--muted); font-size: 1rem; }
+
+/* form text at the site's body size */
+.field > label,
+.field legend,
+.choice,
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+  font-size: 1rem;
+}
+
+.hint,
+.counter,
+.form-note { font-size: 0.85rem; }
 
 .submit,
 .btn-back {
@@ -249,9 +310,14 @@ input[type="tel"],
 select,
 textarea {
   border-radius: 4px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--field-line);
+  background: #fff;
+  color: var(--ink);
   font-family: "Roboto", Arial, sans-serif;
 }
+
+input::placeholder,
+textarea::placeholder { color: #8c96a3; }
 
 input:focus,
 select:focus,
@@ -277,7 +343,7 @@ textarea:focus { border-color: var(--blue); }
   height: 340px;
   border: 0;
   border-radius: 10px;
-  background: #e2e0d8;
+  background: #e6edf4;
   filter: grayscale(0.15);
 }
 
@@ -303,7 +369,6 @@ textarea:focus { border-color: var(--blue); }
   color: var(--body);
   padding: 64px 24px 26px;
 }
-
 .footer-grid {
   max-width: 1180px;
   margin: 0 auto;
