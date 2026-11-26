@@ -498,6 +498,10 @@ form.addEventListener("submit", async (e) => {
     });
     if (!res.ok) throw new Error("submit failed");
 
+    if (typeof gtag === "function") {
+      gtag("event", "generate_lead", { form_name: "contact_wizard" });
+    }
+
     form.hidden = true;
     $("progress").hidden = true;
     $("success").hidden = false;
