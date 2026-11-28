@@ -212,7 +212,16 @@ function showStep(n, moveFocus = true) {
     const heading = document.querySelector(`.step-panel[data-step="${n}"] .step-heading`);
     if (heading) heading.focus({ preventScroll: true });
     $("step-announce").textContent = `Step ${n} of 6`;
-    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    /* keep the form in view instead of jumping to the top of the page,
+       which on mobile scrolled away from the form entirely */
+    const card = document.querySelector(".form-card");
+    if (card) {
+      const target = card.getBoundingClientRect().top + window.pageYOffset - 16;
+      if (Math.abs(window.pageYOffset - target) > 8) {
+        window.scrollTo({ top: target, behavior: "smooth" });
+      }
+    }
   }
 }
 
