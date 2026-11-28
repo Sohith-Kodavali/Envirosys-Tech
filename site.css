@@ -339,6 +339,22 @@ textarea:focus { border-color: var(--blue); }
   margin: 0 0 20px;
 }
 
+.video-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 64px;
+  align-items: start;
+}
+
+.video-copy p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--body);
+  margin: 0 0 16px;
+}
+
+.video-copy p:last-child { margin-bottom: 0; }
+
 .site-video {
   display: block;
   width: 100%;
@@ -486,6 +502,7 @@ textarea:focus { border-color: var(--blue); }
 /* Responsive */
 @media (max-width: 960px) {
   .page-grid { grid-template-columns: 1fr; gap: 44px; }
+  .video-grid { grid-template-columns: 1fr; gap: 28px; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
   .site-nav { gap: 22px; }
   .hero { padding: 84px 24px; }
