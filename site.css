@@ -323,6 +323,31 @@ input:focus,
 select:focus,
 textarea:focus { border-color: var(--blue); }
 
+/* Video */
+.video-section {
+  max-width: 1180px;
+  margin: 72px auto 0;
+  padding: 0;
+}
+
+.video-section h2 {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--blue);
+  margin: 0 0 20px;
+}
+
+.site-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: #000;
+  box-shadow: 0 14px 40px rgba(17, 105, 172, 0.08);
+}
+
 /* Map */
 .map-section {
   max-width: 1180px;
