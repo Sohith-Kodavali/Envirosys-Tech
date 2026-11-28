@@ -180,46 +180,6 @@ body {
   padding: 92px 24px 84px;
 }
 
-.page-grid {
-  max-width: 1180px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 76px;
-  align-items: start;
-}
-
-.page-grid > * { min-width: 0; }
-
-.page-intro h1 {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-  font-size: 40px;
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--blue);
-  margin: 0 0 18px;
-}
-
-.intro-strong {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-  font-size: 2rem;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--blue);
-  margin: 0 0 22px;
-}
-
-.page-intro p:not(.intro-strong) {
-  font-size: 1.1rem;
-  line-height: 1.75;
-  color: var(--body);
-  margin: 0 0 18px;
-  max-width: 540px;
-}
-
-.page-intro strong { color: var(--ink); font-weight: 700; }
-
 /* Form card */
 .form-card {
   background: #fff;
@@ -323,21 +283,34 @@ input:focus,
 select:focus,
 textarea:focus { border-color: var(--blue); }
 
-/* Video */
-.video-section {
+/* Video + copy — two columns, same as the service pages */
+.media-grid {
   max-width: 1180px;
-  margin: 0 auto 64px;
-  padding: 0;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 64px;
+  align-items: start;
 }
 
-.video-section h2 {
+.media-copy h2 {
   font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-  font-size: 30px;
+  font-size: 2rem;
   font-weight: 500;
+  line-height: 1.2;
   letter-spacing: -0.02em;
   color: var(--blue);
   margin: 0 0 20px;
 }
+
+.media-copy p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--body);
+  margin: 0 0 16px;
+}
+
+.media-copy p:last-child { margin-bottom: 0; }
 
 .site-video {
   display: block;
@@ -346,6 +319,12 @@ textarea:focus { border-color: var(--blue); }
   border-radius: 10px;
   background: #000;
   box-shadow: 0 14px 40px rgba(17, 105, 172, 0.08);
+}
+
+/* Form sits on its own, centred, under the video */
+.form-section {
+  max-width: 760px;
+  margin: 64px auto 0;
 }
 
 /* Map */
@@ -485,7 +464,8 @@ textarea:focus { border-color: var(--blue); }
 
 /* Responsive */
 @media (max-width: 960px) {
-  .page-grid { grid-template-columns: 1fr; gap: 44px; }
+  .media-grid { grid-template-columns: 1fr; gap: 32px; }
+  .form-section { margin-top: 48px; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
   .site-nav { gap: 22px; }
   .hero { padding: 84px 24px; }
@@ -509,8 +489,6 @@ textarea:focus { border-color: var(--blue); }
   .nav-drop { display: none !important; }
   .hero { padding: 60px 18px; }
   .hero h1 { font-size: 32px; }
-  .intro-strong { font-size: 24px; }
-  .page-intro p:not(.intro-strong) { font-size: 14px; }
   .site-main { padding: 44px 16px 48px; }
   .form-card { padding: 22px 16px; }
   .progress { gap: 0; }
