@@ -10,6 +10,10 @@
   --muted: #5f6b78;
   --line: #dde4ec;
   --field-line: #d7dfe8;
+  /* match Squarespace site grid */
+  --maxPageWidth: 1900px;
+  --pagePadding: 4vw;
+  --mobileGutter: 6vw;
 }
 
 html, body { overflow-x: hidden; }
@@ -72,13 +76,14 @@ body {
 }
 
 .site-header-inner {
-  max-width: none;
+  max-width: var(--maxPageWidth);
   margin: 0 auto;
-  padding: 22px 48px;
+  padding: 1.1vw var(--pagePadding);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 32px;
+  box-sizing: border-box;
 }
 
 .site-logo img {
@@ -101,6 +106,8 @@ body {
   text-decoration: none;
   letter-spacing: -0.01em;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
 }
 
 .site-nav > a:hover,
@@ -158,7 +165,7 @@ body {
 /* Hero band */
 .hero {
   background: var(--blue);
-  padding: 118px 24px;
+  padding: 6.6vmax var(--pagePadding);
   text-align: center;
 }
 
@@ -177,15 +184,15 @@ body {
 .site-main {
   flex: 1;
   background: var(--page);
-  padding: 92px 24px 84px;
+  padding: var(--pagePadding);
 }
 
 .page-grid {
-  max-width: 1180px;
+  max-width: var(--maxPageWidth);
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 76px;
+  gap: 6%;
   align-items: start;
 }
 
@@ -325,7 +332,7 @@ textarea:focus { border-color: var(--blue); }
 
 /* Video */
 .video-section {
-  max-width: 1180px;
+  max-width: var(--maxPageWidth);
   margin: 0 auto 64px;
   padding: 0;
 }
@@ -366,7 +373,7 @@ textarea:focus { border-color: var(--blue); }
 
 /* Map */
 .map-section {
-  max-width: 1180px;
+  max-width: var(--maxPageWidth);
   margin: 72px auto 0;
   padding: 0;
 }
@@ -411,7 +418,7 @@ textarea:focus { border-color: var(--blue); }
   padding: 64px 24px 26px;
 }
 .footer-grid {
-  max-width: 1180px;
+  max-width: var(--maxPageWidth);
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1.6fr 1fr 1.2fr 1.2fr;
@@ -487,7 +494,7 @@ textarea:focus { border-color: var(--blue); }
 }
 
 .footer-bottom {
-  max-width: 1180px;
+  max-width: var(--maxPageWidth);
   margin: 44px auto 0;
   padding-top: 18px;
   border-top: 1px solid #2c2c2c;
@@ -500,35 +507,28 @@ textarea:focus { border-color: var(--blue); }
 }
 
 /* Responsive */
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
   .page-grid { grid-template-columns: 1fr; gap: 44px; }
   .video-grid { grid-template-columns: 1fr; gap: 28px; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
-  .site-nav { gap: 22px; }
-  .hero { padding: 84px 24px; }
-  .hero h1 { font-size: 42px; }
-  .site-main { padding: 64px 20px 60px; }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 799px) {
   .site-header-inner {
     flex-wrap: wrap;
-    gap: 10px;
-    padding: 14px 16px;
+    gap: 14px;
+    padding: 6vw var(--mobileGutter);
   }
-  .site-logo img { height: 40px; }
+  .site-logo img { height: 44px; }
   .site-nav {
     width: 100%;
     gap: 10px 18px;
     flex-wrap: wrap;
-    font-size: 13px;
   }
   .nav-drop { display: none !important; }
-  .hero { padding: 60px 18px; }
-  .hero h1 { font-size: 32px; }
-  .intro-strong { font-size: 24px; }
-  .page-intro p:not(.intro-strong) { font-size: 14px; }
-  .site-main { padding: 44px 16px 48px; }
+  .hero { padding: 12vw var(--mobileGutter); }
+  .hero h1 { font-size: clamp(32px, 8vw, 48px); }
+  .site-main { padding: var(--mobileGutter); }
   .form-card { padding: 22px 16px; }
   .progress { gap: 0; }
   .progress-item { flex: 1 1 0; min-width: 0; }
@@ -544,7 +544,13 @@ textarea:focus { border-color: var(--blue); }
   .progress-item::before, .progress-item::after { top: 12px; }
   .step-heading { font-size: 20px; }
   .map-section { margin-top: 44px; }
-  .map-section h2 { font-size: 24px; }
-  .footer-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
   .footer-bottom { flex-direction: column; }
+  .site-footer { padding-left: var(--mobileGutter); padding-right: var(--mobileGutter); }
+}
+
+@media (max-width: 480px) {
+  .site-nav { gap: 8px 14px; }
+  .site-nav > a,
+  .nav-folder-title { font-size: 13px; }
 }
