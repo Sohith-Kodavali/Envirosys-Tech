@@ -415,7 +415,7 @@ textarea:focus { border-color: var(--blue); }
   background: #111;
   border-top: 0;
   color: #c9cdd2;
-  padding: 64px 24px 26px;
+  padding: 64px var(--pagePadding) 26px;
 }
 .footer-grid {
   max-width: var(--maxPageWidth);
