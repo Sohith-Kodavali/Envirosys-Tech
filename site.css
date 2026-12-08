@@ -183,6 +183,9 @@ body {
 /* Page */
 .site-main {
   flex: 1;
+  width: 100%;
+  max-width: var(--maxPageWidth);
+  margin: 0 auto;
   background: var(--page);
   padding: var(--pagePadding);
 }
@@ -294,6 +297,7 @@ textarea {
 
 .btn-back:hover { border-color: var(--blue); background: #fff; }
 
+.choice { min-width: 0; overflow-wrap: anywhere; }
 .choice input { accent-color: var(--blue); }
 
 .progress-dot {
@@ -387,6 +391,7 @@ textarea:focus { border-color: var(--blue); }
 }
 
 .map-section iframe {
+  display: block;
   width: 100%;
   height: 340px;
   border: 0;
@@ -415,7 +420,7 @@ textarea:focus { border-color: var(--blue); }
   background: #111;
   border-top: 0;
   color: #c9cdd2;
-  padding: 64px var(--pagePadding) 26px;
+  padding: 64px 0 26px;
 }
 .footer-grid {
   max-width: var(--maxPageWidth);
@@ -423,6 +428,8 @@ textarea:focus { border-color: var(--blue); }
   display: grid;
   grid-template-columns: 1.6fr 1fr 1.2fr 1.2fr;
   gap: 48px;
+  padding: 0 var(--pagePadding);
+  box-sizing: border-box;
 }
 
 .footer-logo {
@@ -496,7 +503,7 @@ textarea:focus { border-color: var(--blue); }
 .footer-bottom {
   max-width: var(--maxPageWidth);
   margin: 44px auto 0;
-  padding-top: 18px;
+  padding: 18px var(--pagePadding) 0;
   border-top: 1px solid #2c2c2c;
   display: flex;
   justify-content: space-between;
@@ -504,6 +511,7 @@ textarea:focus { border-color: var(--blue); }
   flex-wrap: wrap;
   font-size: 12.5px;
   color: #9aa0a7;
+  box-sizing: border-box;
 }
 
 /* Responsive */
@@ -544,13 +552,24 @@ textarea:focus { border-color: var(--blue); }
   .progress-item::before, .progress-item::after { top: 12px; }
   .step-heading { font-size: 20px; }
   .map-section { margin-top: 44px; }
-  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
-  .footer-bottom { flex-direction: column; }
-  .site-footer { padding-left: var(--mobileGutter); padding-right: var(--mobileGutter); }
+  .map-section iframe { height: 260px; }
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-left: var(--mobileGutter);
+    padding-right: var(--mobileGutter);
+  }
+  .footer-bottom {
+    flex-direction: column;
+    padding-left: var(--mobileGutter);
+    padding-right: var(--mobileGutter);
+  }
 }
 
 @media (max-width: 480px) {
   .site-nav { gap: 8px 14px; }
   .site-nav > a,
   .nav-folder-title { font-size: 13px; }
+  .phone-grid { grid-template-columns: 1fr; }
+  .phone-grid select { grid-column: auto; }
 }
