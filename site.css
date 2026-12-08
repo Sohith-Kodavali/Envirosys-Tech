@@ -14,6 +14,7 @@
   --maxPageWidth: 1900px;
   --pagePadding: 4vw;
   --mobileGutter: 6vw;
+  --contentGutter: clamp(24px, 4vw, 80px);
 }
 
 html, body { overflow-x: hidden; }
@@ -76,7 +77,6 @@ body {
 }
 
 .site-header-inner {
-  max-width: var(--maxPageWidth);
   margin: 0 auto;
   padding: 1.1vw var(--pagePadding);
   display: flex;
@@ -187,7 +187,7 @@ body {
   max-width: var(--maxPageWidth);
   margin: 0 auto;
   background: var(--page);
-  padding: var(--pagePadding);
+  padding: var(--pagePadding) var(--contentGutter);
 }
 
 .page-grid {
@@ -428,7 +428,7 @@ textarea:focus { border-color: var(--blue); }
   display: grid;
   grid-template-columns: 1.6fr 1fr 1.2fr 1.2fr;
   gap: 48px;
-  padding: 0 var(--pagePadding);
+  padding: 0 var(--contentGutter);
   box-sizing: border-box;
 }
 
@@ -503,7 +503,7 @@ textarea:focus { border-color: var(--blue); }
 .footer-bottom {
   max-width: var(--maxPageWidth);
   margin: 44px auto 0;
-  padding: 18px var(--pagePadding) 0;
+  padding: 18px var(--contentGutter) 0;
   border-top: 1px solid #2c2c2c;
   display: flex;
   justify-content: space-between;
